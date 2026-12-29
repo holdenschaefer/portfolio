@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holden Schaefer — GIS Specialist</title>
+<meta name="description" content="Engineering and construction GIS, cartography and interactive terrain studies by Holden Schaefer in Fort Wayne, Indiana.">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#c09b60;--line:#c6cdce;--ink:#172632}
+body{margin:0;background:linear-gradient(135deg,#20374a,#172632 62%);color:#f5f6f4;font:17px/1.6 Arial,sans-serif}
+main,header,footer{width:min(89%,1360px);margin:auto}
+header,nav,footer,.row,.tabs{display:flex;align-items:center;gap:28px}
+header,footer,.row{justify-content:space-between}
+header{padding:25px 0;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+nav a,footer{font-size:14px}
+nav a:hover,footer a:hover{color:var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:-.5px}
+.hero{display:grid;grid-template-columns:41% 59%;align-items:center;padding:6vw 0 7vw}
+small,.tag,button,output{font:12px/1.5 'Courier New',monospace;letter-spacing:1.4px;text-transform:uppercase}
+small,.tag{color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(68px,7.65vw,121px);letter-spacing:-.078em;line-height:.92;margin:28px 0}
+h1 span{color:var(--gold)}
+p{color:#485864;max-width:48ch}
+.intro{font-size:clamp(17px,1.45vw,22px);max-width:35ch}
+.cta{display:inline-flex;gap:32px;background:var(--gold);color:var(--ink);border-radius:40px;font-weight:bold;font-size:15px;padding:14px 23px;margin-top:32px}
+.cta:hover{background:white}
+figure{margin:0;background:radial-gradient(ellipse,#284659,transparent 68%);min-width:0}
+canvas{width:100%;display:block;aspect-ratio:1.35}
+.tabs{gap:4px;border:1px solid var(--line);padding:4px;border-radius:32px}
+button{cursor:pointer;background:transparent;color:#e6ebef;padding:8px 13px;border:none;border-radius:24px;letter-spacing:.4px}
+button[aria-pressed=true],button:hover{background:#334e64;color:white}
+output{letter-spacing:.4px;color:#e0bc81}
+figcaption{flex-wrap:wrap;padding:0 6%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#work,#about{border-top:1px solid var(--line);padding:64px 0}
+h2{font-size:clamp(36px,4vw,65px);line-height:1.1;letter-spacing:-.055em;margin:12px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+article svg{width:100%;border-radius:10px;display:block;margin-bottom:22px}
+h3{font-size:24px;letter-spacing:-1px;margin:8px 0}
+article p{font-size:16px}
+#about{display:grid;grid-template-columns:1fr 1fr}
+#about p{font-size:20px}
+footer{border-top:1px solid var(--line);padding:26px 0}
+@media(max-width:880px){
+.hero,#about,.grid{grid-template-columns:1fr}
+.hero{padding:52px 0;gap:34px}
+h1{font-size:clamp(60px,14vw,104px)}
+.grid{gap:44px}
+nav{gap:14px}
+figcaption{padding:0;flex-wrap:wrap;justify-content:center}
+button{font-size:11px;padding:8px 10px}
+.brand{font-size:15px;gap:6px}
+header{gap:6px}
+footer{font-size:12px}
+}
+
+body{background:#f5f5f1;color:var(--ink);border-top:5px solid #172632}
+.brand{font-size:19px;letter-spacing:-.6px}
+.brand svg{stroke:#274877}
+nav a{font-weight:600}
+nav a:hover,footer a:hover{color:#254e96;text-decoration:underline}
+.hero{grid-template-columns:47% 53%;padding:5vw 0}
+.hero>div{padding-right:6%}
+h1{font-size:clamp(34px,4.45vw,68px);line-height:1.05;letter-spacing:-.055em;margin:22px 0}
+h2{font-size:clamp(34px,3.7vw,52px)}
+small{color:#42586b;font-weight:bold;letter-spacing:1px}
+small:before{content:"";display:inline-block;width:22px;height:3px;background:#af894c;vertical-align:middle;margin-right:10px}
+.intro{font-size:clamp(16px,1.32vw,20px)}
+.cta{border-radius:2px;background:#24467d;color:white;border-left:4px solid #bc975c;padding:13px 21px}
+.cta:hover{background:#152c48}
+figure{background-color:#152633;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:36px 36px;color:#dae1e4;border:1px solid #223644}
+.drawing{display:flex;justify-content:space-between;font:11px monospace;letter-spacing:1.5px;padding:15px 18px;border-bottom:1px solid #ffffff30}
+figcaption{border-top:1px solid #ffffff30;padding:12px 14px;background:#11212d}
+.tabs{border:none;padding:0;gap:0}
+button{border-radius:0;border-bottom:2px solid transparent}
+button[aria-pressed=true]{border-color:#c09b60}
+output{color:#c8d1d6;font-size:11px}
+article svg{border-radius:0}
+article{border-bottom:1px solid var(--line);padding-bottom:26px}
+@media(max-width:880px){
+.hero{grid-template-columns:1fr;padding:42px 0}
+.hero>div{padding:0}
+h1{font-size:clamp(30px,9vw,58px)}
+.brand{font-size:15px}
+nav a{font-size:12px}
+small{font-size:10px}
+}
+@media(max-width:420px){header{flex-wrap:wrap;gap:12px}.brand{width:100%}nav{gap:24px}}
+
+#blog{border-top:1px solid var(--line);padding:60px 0}
+#blog summary{cursor:pointer;font-weight:bold;padding:20px 0}
+#blog article{padding:0;overflow-wrap:anywhere}
+#blog article summary{display:flex;gap:20px;align-items:center}
+#blog article summary:after{content:"+";margin-left:auto;font-size:24px;color:#24467d}
+#blog article details[open] summary:after{content:"−"}
+#blog time{font:14px monospace;color:#42586b;min-width:165px}
+#blog .prose{white-space:pre-wrap;max-width:70ch;line-height:1.8}
+#blog article a{display:inline-block;margin:18px 0;color:#24467d;text-decoration:underline}
+#editor{margin-top:32px;border-top:3px solid #b69967;background:white;padding:0 5% 14px}
+#editor p{max-width:75ch}
+#compose{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#compose label{font-weight:bold;font-size:15px}
+#compose :is(input,textarea,select){display:block;width:100%;font:16px/1.5 Arial;padding:10px;border:1px solid #aab4bd;margin-top:6px;background:white;color:#172632}
+#compose .wide{grid-column:1/-1}
+#compose button{background:#24467d;color:white;padding:14px;margin:4px 0}
+#compose button:hover{background:#172632}
+@media(max-width:660px){#compose{grid-template-columns:minmax(0,1fr)}#blog article summary{display:block}#blog article summary:after{display:block}header{flex-wrap:wrap}}
+#blog .prose figure{margin:22px 0;background:none;border:none}
+.prose img{display:block;width:auto;max-width:100%;height:auto;margin:auto}
+#blog .prose figcaption{display:block;background:none;color:#415263;padding:10px 0;border-bottom:1px solid #c6cdce;font-size:15px}
+#tray>div{padding:16px 0;border-bottom:1px solid #c6cdce;display:grid;gap:8px}
+#tray img{max-width:100%;max-height:140px}
+#tray button{justify-self:start}
+</style>
+<header id="top">
+<a class="brand" href="#top"><svg width="34" height="36" viewBox="0 0 36 36" fill="none" stroke="#c09b60" stroke-width="2"><path d="M2 13 18 4 34 13 18 22Z M2 19 18 28 34 19 M2 25 18 34 34 25"/></svg>Holden Schaefer</a>
+<nav><a href="#work">Capabilities</a><a href="#about">About</a><a href="#blog">Blog</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><small>Holden Schaefer &nbsp; / &nbsp; GIS Specialist</small>
+<h1>GIS for engineering<br> &amp; construction</h1>
+<p class="intro">Based in Fort Wayne, Indiana, I help estimators and project managers evaluate sites, prepare bids and share project maps.</p>
+<a class="cta" href="#work">View capabilities <span>↓</span></a></div>
+<figure aria-label="Interactive simulated terrain">
+<div class="drawing">FIG. 01 &nbsp; / &nbsp; TERRAIN STUDY <span>NTS</span></div><canvas width="1440" height="1066" aria-label="Illustrative mountain landscape with two summits"></canvas>
+<figcaption><div class="tabs" aria-label="Map layers" role="group">
+<button aria-pressed="true">Terrain</button><button aria-pressed="false">Contours</button><button aria-pressed="false">Slope</button></div>
+<output>Simulated terrain</output></figcaption>
+</figure>
+</section>
+<section id="work">
+<small>01 &nbsp; / &nbsp; Engineering &amp; construction</small>
+<h2>Project support</h2>
+<div class="grid">
+<article>
+<svg viewBox="0 0 360 210" aria-hidden="true" style="background:#23394a">
+<defs><pattern id="lots" width="74" height="50" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><path d="M0 0H74V50H0Z M37 0V50" fill="none" stroke="#637887"/></pattern></defs>
+<rect width="360" height="210" fill="url(#lots)"/><path d="M-5 198L125 137 172 151 370 59" fill="none" stroke="#111c26" stroke-width="23"/><path d="M-5 198L125 137 172 151 370 59" fill="none" stroke="#c09b60" stroke-width="4" stroke-dasharray="14 5"/><path d="M125 137L77 34 178 -13 226 90Z" stroke="#c8aa73" stroke-width="2" fill="#bd965533"/><circle cx="125" cy="137" r="7" fill="#c09b60"/></svg>
+<small>01A / Preconstruction</small><h3>Site planning</h3><p>I help estimators see where project boundaries, access roads and nearby properties meet before they price a job.</p>
+</article>
+<article>
+<svg viewBox="0 0 360 210" aria-hidden="true" style="background:#d2d7d8">
+<path d="M0 0H145L230 210H0" fill="#adb8bc"/><path d="M-10 15 Q170 0 130 95T370 170" stroke="#476986" fill="none" stroke-width="23"/>
+<path d="M-10 155L370 29M218 -5L291 220M32 0L107 220" stroke="#f7f8f8" stroke-width="6"/>
+<g stroke="#172632" stroke-width="2" fill="#c09b60"><circle cx="87" cy="123" r="7"/><circle cx="238" cy="73" r="7"/></g>
+<g font-family="monospace" font-size="11" fill="#172632"><text x="72" y="105">A–01</text><text x="248" y="59">A–02</text><text x="159" y="157" transform="rotate(14 159 157)">C R E E K</text></g></svg>
+<small>01B / Cartography</small><h3>Regional map standards</h3><p>I develop shared symbols, labels and layouts so teams can compare maps across projects and recognize the same features at a glance.</p>
+</article>
+<article>
+<svg viewBox="0 0 360 210" aria-hidden="true" style="background:#1d3040">
+<defs><pattern id="roads" width="55" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><path d="M0 0H55V40H0Z" fill="none" stroke="#435866" stroke-width="3"/></pattern></defs>
+<rect width="360" height="210" fill="url(#roads)"/>
+<path d="M0 180L120 70 210 110 360 12" stroke="#c09b60" stroke-width="5" fill="none"/>
+<g fill="#c09b60" stroke="#1d3040" stroke-width="4"><circle cx="120" cy="70" r="10"/><circle cx="210" cy="110" r="10"/><circle cx="300" cy="51" r="10"/></g>
+<rect x="150" y="128" width="120" height="35" rx="5" fill="#f7f8f8"/><text x="167" y="150" font-family="monospace" font-size="12">Segment 02</text></svg>
+<small>01C / Web GIS</small><h3>Interactive project maps</h3><p>I publish project data to web maps and teach project managers how to find a location, inspect features and share a view with colleagues.</p>
+</article></div>
+<p style="margin-top:28px;font-size:14px">Illustrations use fictional sites to demonstrate each workflow.</p>
+</section>
+<section id="about"><div><small>02 / About</small><h2>Behind the maps</h2></div>
+<p>I'm a GIS specialist based in Fort Wayne, Indiana. Over five years in GIS, I've worked on everything from troubleshooting spatial data to setting regional mapping standards. I also train estimators and project managers to use web maps in their daily work.</p></section>
+<section id="blog">
+<small>03 / Blog</small>
+<h2>Field notes</h2>
+<p id="empty">My first post on GIS in engineering and construction is coming soon.</p>
+<div id="entries"></div>
+<details id="editor" hidden>
+<summary>Manage posts · Local copy</summary>
+<p>Open your latest index.html from your computer each time. Import a plain text file or write below. Changes stay in this tab until you download a copy. Replace index.html in GitHub to publish.</p>
+<form id="compose">
+<label>Post<select id="choice"><option value="">New post</option></select></label>
+<label>Import a .txt file<input type="file" accept=".txt,text/plain" id="importer"></label>
+<label>Title<input required maxlength="160" id="headline"></label>
+<label>Post date<input required type="date" id="posted"></label>
+<label class="wide">Article text<textarea required rows="10" id="copy"></textarea></label>
+<div class="wide"><label>Insert photos at cursor<input id="photos" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><p>Place the cursor in your article before choosing JPG, PNG or WebP files. Move the markers to change placement. Photos are resized and included in the downloaded file.</p><div id="tray"></div></div>
+<div class="wide"><button type="submit">Preview post</button> <button type="button" id="savePost">Download updated index.html</button></div>
+<p role="status" id="feedback" class="wide"></p>
+</form>
+<div id="preview"></div>
+</details>
+</section>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const entries=el('entries'), editor=el('editor'), choice=el('choice'),
+ title=el('headline'), date=el('posted'), body=el('copy'), file=el('importer'),
+ feedback=el('feedback'), preview=el('preview');
+ function linkify(root){
+   for(const a of Array.from(root.querySelectorAll('article'))){
+     const t=a.querySelector('time');
+     t.textContent=new Date(t.dateTime+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+   }
+ }
+ linkify(entries);
+ el('empty').hidden=!!entries.children.length;
+ function follow(){
+   const target=el(location.hash.slice(1));
+   if(target && entries.contains(target) && target.matches('article')){
+     target.querySelector('details').open=true;
+     target.scrollIntoView();
+   }
+ }
+ addEventListener('hashchange',follow);follow();
+ if(location.protocol!=='file:')return;
+ editor.hidden=false;
+ for(const post of entries.children)choice.add(new Option(post.querySelector('h3').textContent,post.id));
+ const picker=el('photos'),tray=el('tray'), photos=new Map();
+ function attach(key,src,caption='',alt=''){
+   const row=document.createElement('div');
+   row.innerHTML='<img alt=""><strong></strong><label>Caption<input></label><label>Image description for screen readers<input></label><button type="button">Remove photo</button>';
+   row.querySelector('img').src=src;
+   row.querySelector('strong').textContent=key;
+   const [cap,desc]=row.querySelectorAll('input');
+   cap.value=caption;desc.value=alt;
+   row.querySelector('button').onclick=()=>{
+     body.value=body.value.split(key).join('');
+     row.remove();photos.delete(key);preview.replaceChildren();
+   };
+   tray.append(row);photos.set(key,{src,cap,desc});
+ }
+ function restore(old){
+   photos.clear();tray.replaceChildren();
+   if(!old)return '';
+   return Array.from(old.querySelector('.prose').childNodes,n=>{
+     if(n.nodeType===3)return n.textContent;
+     const img=n.querySelector('img'),key=n.dataset.key;
+     if(!photos.has(key))attach(key,img.src,n.querySelector('figcaption')?.textContent||'',img.alt);
+     return key;
+   }).join('');
+ }
+ picker.onchange=async()=>{
+   const files=Array.from(picker.files),failed=[];
+   picker.disabled=true;choice.disabled=true;body.readOnly=true;file.disabled=true;
+   feedback.textContent='Preparing photos…';
+   for(const f of files){
+     const url=URL.createObjectURL(f);
+     try{
+       const img=new Image();img.src=url;await img.decode();
+       const c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+       c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+       const g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+       let i=1;while(photos.has('[photo '+i+']')||body.value.includes('[photo '+i+']'))i++;
+       const key='[photo '+i+']';
+       attach(key,c.toDataURL('image/jpeg',.86));
+       const pos=body.selectionEnd;body.setRangeText(key,pos,pos,'end');
+     }catch{failed.push(f.name)}finally{URL.revokeObjectURL(url)}
+   }
+   picker.disabled=choice.disabled=body.readOnly=file.disabled=false;picker.value='';
+   preview.replaceChildren();
+   feedback.textContent=failed.length?'Could not load '+failed.join(', ')+'. Try JPG or PNG.':'Move a [photo #] marker to reposition its photo.';
+ };
+ function illustrate(container){
+   const text=body.value.trim();
+   for(const key of photos.keys())if(!text.includes(key)){
+     feedback.textContent='Restore '+key+' in your text or click Remove photo.';return false;
+   }
+   for(const part of text.split(/(\[photo \d+\])/g)){
+     const item=photos.get(part);
+     if(!item){container.append(part);continue}
+     const fig=document.createElement('figure'),img=new Image();
+     fig.dataset.key=part;img.src=item.src;img.alt=item.desc.value.trim()||item.cap.value.trim();img.loading='lazy';fig.append(img);
+     if(item.cap.value.trim()){
+       const label=document.createElement('figcaption');label.textContent=item.cap.value.trim();fig.append(label);
+     }
+     container.append(fig);
+   }
+   return true;
+ }
+ function resetPost(){
+   const old=el(choice.value);
+   title.value=old?old.querySelector('h3').textContent:'';
+   date.value=old?old.querySelector('time').dateTime:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+   body.value=restore(old);
+   file.value='';preview.replaceChildren();feedback.textContent='';
+ }
+ choice.onchange=resetPost;resetPost();
+ file.onchange=async()=>{
+   const selected=file.files[0];if(!selected)return;
+   if(!/\.txt$/i.test(selected.name)){feedback.textContent='Please choose a plain text (.txt) file.';return}
+   if(body.value && !confirm('Replace the current article text with the file contents?'))return;
+   try{
+     const content=await selected.text();
+     if(selected!==file.files[0])return;
+     body.value=content;
+     if(!title.value)title.value=selected.name.slice(0,-4).replace(/[_-]/g,' ').slice(0,160);
+     feedback.textContent='Imported. Check the title and date before downloading.';
+     preview.replaceChildren();
+   }catch{feedback.textContent='Could not read this file. Paste the text below.'}
+ };
+ function build(){if(picker.disabled)return;
+   if(!el('compose').reportValidity())return;
+   if(!title.value.trim()||!body.value.trim()){feedback.textContent='Enter a title and article text.';return}
+   const a=document.createElement('article');
+   a.id=choice.value||'post-'+Date.now();
+   a.innerHTML='<details><summary><time></time><h3></h3></summary><div class="prose"></div><a>Post link ↗</a></details>';
+   a.querySelector('time').dateTime=date.value;
+   a.querySelector('time').textContent=date.value;
+   a.querySelector('h3').textContent=title.value.trim();
+   if(!illustrate(a.querySelector('.prose')))return;
+   a.querySelector('a').href='#'+a.id;
+   return a;
+ }
+ el('compose').onsubmit=e=>{
+   e.preventDefault();const a=build();if(!a)return;
+   a.querySelector('details').open=true;
+   a.removeAttribute('id');a.querySelector('a').remove();preview.replaceChildren(a);linkify(preview);
+   feedback.textContent='Preview only. Download to save your changes.';
+   preview.scrollIntoView({block:'nearest'});
+ };
+ el('savePost').onclick=()=>{
+   const a=build();if(!a)return;
+   const page=document.documentElement.cloneNode(true);
+   const list=page.querySelector('#entries');
+   if(choice.value)list.querySelector('#'+choice.value).remove();
+   list.prepend(a);
+   const posts=Array.from(list.children);
+   const stamp=p=>p.querySelector('time').dateTime;
+   posts.sort((x,y)=>stamp(y).localeCompare(stamp(x)));
+   for(const post of posts){post.querySelector('details').open=false;list.append(post)}
+   page.querySelector('#empty').hidden=true;
+   const panel=page.querySelector('#editor');
+   panel.hidden=true;panel.open=false;
+   panel.querySelector('#preview').replaceChildren();panel.querySelector('#tray').replaceChildren();
+   panel.querySelector('#feedback').textContent='';
+   panel.querySelector('#choice').options.length=1;
+   const url=URL.createObjectURL(new Blob(['<!doctype html>\n',page.outerHTML],{type:'text/html;charset=utf-8'}));
+   const link=document.createElement('a');link.href=url;link.download='index.html';link.click();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   feedback.textContent='Open the newly downloaded file before adding another post. Upload it as index.html to GitHub to publish.';
+ };
+})();
+</script>
+</main>
+<footer>© Holden Schaefer <a href="#top">Back to top ↑</a></footer>
+<script>
+// Generate the landscape locally. No map service or API key needed.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+ctx.scale(2,2);
+const n=170, sin=Math.sin,cos=Math.cos;
+function height(x,y){
+ const peak=(a,b,w)=>Math.exp(-((x-a)**2+(y-b)**2)/w);
+ return (150*peak(.37,.32,.048)+111*peak(.72,.48,.032)+70*peak(.26,.71,.04)+26*peak(.65,.82,.02))*(1+.105*sin(20*x+4*sin(9*y))+.07*cos(25*y-8*x)+.03*sin(51*x+27*y))+5*sin(x*13)*cos(y*13)+9
+}
+const pts=Array.from({length:n+1},(_,i)=>Array.from({length:n+1},(_,j)=>{
+ let x=i/n,y=j/n,z=height(x,y);
+ return [360+326*(x-y),145+166*(x+y)-z,z]
+}));
+function line(a,b,color,width=1){
+ ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+}
+function draw(mode){
+ ctx.clearRect(0,0,720,533);
+ for(let i=0;i<=n;i+=10){
+ for(const edge of [pts[n][i],pts[i][n]])line(edge,[edge[0],edge[1]+26],'#91a6b2',.7)
+ }
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+ let a=pts[i][j],b=pts[i+1][j],c=pts[i+1][j+1],d=pts[i][j+1];
+ let dx=b[2]-a[2],dy=d[2]-a[2],z=a[2],s=Math.hypot(dx,dy);
+ let light=Math.max(13,Math.min(85,24+z*.235+dx*5-dy*3));
+ let color=mode===1?'#192f41':mode===2?s>5?'#c09b60':s>3?'#b7c3ca':s>1.5?'#426986':'#213644':'hsl('+(209-z*.025)+' 25% '+light+'%)';
+ ctx.beginPath();for(let p of [a,b,c,d])ctx.lineTo(p[0],p[1]);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=color;ctx.lineWidth=.85;ctx.fill();ctx.stroke();
+ if(mode!==2){
+ let step=mode?5:10;
+ for(let h=Math.ceil(Math.min(a[2],b[2],c[2],d[2])/step)*step;h<=Math.max(a[2],b[2],c[2],d[2]);h+=step){
+ let cuts=[];
+ for(let [p,q] of [[a,b],[b,c],[c,d],[d,a]])if((p[2]<h)!=(q[2]<h)){
+ let t=(h-p[2])/(q[2]-p[2]);cuts.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])}
+ if(cuts.length>=2)line(...cuts.slice(0,2),mode?'#bbcad3':'#e1e7e9aa',h%50?1:1.8)
+ }}
+ }
+ ctx.font='15px monospace';
+ for(let [x,y,z] of [pts[63][54],pts[123][82]]){
+ line([x,y],[x,y-43],'#e0bc81',1.6);ctx.fillStyle='#e0bc81';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();ctx.fillText(Math.round(z)+' m',x+9,y-38)
+ }
+}
+const buttons=document.querySelectorAll('.tabs button');
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ document.querySelector('output').textContent=['Simulated terrain','5 m interval · demo','Gold = steep · demo'][i];draw(i)
+});
+draw(0)
+</script>
+</html>
